@@ -48,10 +48,6 @@ class CambiarClaveViewModel() : ViewModel(){
         _uiState.update { it.copy(confirmarClave = valor, errorConfirmarClave = null, errorGeneral = null) }
     }
 
-    fun onVisibilidad(){
-        _uiState.update { it.copy(passwordVisible = !it.passwordVisible) }
-    }
-
     fun onGuardarClaveNueva(idUsuario : Long, onExitoso : () -> Unit){
 
         val estado = _uiState.value

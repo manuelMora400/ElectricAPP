@@ -35,9 +35,6 @@ class FormularioLoginViewModel(application : Application): AndroidViewModel(appl
     fun onPasswordCambia(valor : String){
         _uiState.update { it.copy(passwordHash = valor, errorPassword = null, errorGeneral = null, logeadoExitoso = false) }
     }
-    fun onVisibilidad (){
-        _uiState.update {it.copy(passwordVisible = !it.passwordVisible)}
-    }
 
     private fun ejecutar(onError: (String) -> Unit, accion: suspend () -> Unit) {
         viewModelScope.launch {

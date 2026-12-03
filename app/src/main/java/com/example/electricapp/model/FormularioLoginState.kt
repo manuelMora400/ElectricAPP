@@ -30,7 +30,5 @@ data class FormularioLoginState(
     val errorGeneral : String?  = null,
 
     val mensajeExitoso : String = "",
-    val logeadoExitoso : Boolean = false,
-
-    val passwordVisible : Boolean = false
+    val logeadoExitoso : Boolean = false
 )
