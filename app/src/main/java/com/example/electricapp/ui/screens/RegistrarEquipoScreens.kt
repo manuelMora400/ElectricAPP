@@ -133,6 +133,22 @@ fun RegistrarEquipoScreens(
             }
 
             item {
+                TituloSeccion(texto = stringResource(R.string.seccion_cliente_equipo))
+            }
+            item {
+                SeccionFormularioEquipo {
+                    SeleccionLista(
+                        opcion = uiState.cliente,
+                        opciones = clientes,
+                        texto = R.string.campo_cliente_equipo,
+                        onOpcionSeleccionada = onClienteCambia,
+                        modifier = Modifier.padding(Dimens.espacioMed),
+                        error = uiState.errorCliente
+                    )
+                }
+            }
+
+            item {
                 TituloSeccion(texto = stringResource(R.string.seccion_datos_equipo))
             }
             item {
@@ -167,21 +183,6 @@ fun RegistrarEquipoScreens(
                 }
             }
 
-            item {
-                TituloSeccion(texto = stringResource(R.string.seccion_cliente_equipo))
-            }
-            item {
-                SeccionFormularioEquipo {
-                    SeleccionLista(
-                        opcion = uiState.cliente,
-                        opciones = clientes,
-                        texto = R.string.campo_cliente_equipo,
-                        onOpcionSeleccionada = onClienteCambia,
-                        modifier = Modifier.padding(Dimens.espacioMed),
-                        error = uiState.errorCliente
-                    )
-                }
-            }
             if (uiState.errorGeneral != null) {
                 item {
                     Text(
