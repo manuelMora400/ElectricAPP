@@ -35,6 +35,7 @@ import com.example.electricapp.ui.screens.screensFormularioInstrumento
 import com.example.electricapp.ui.screens.screensRegistrosInstrumentos
 import com.example.electricapp.ui.screens.PorRevisarScreens
 import com.example.electricapp.ui.screens.RevisarProtocoloScreens
+import com.example.electricapp.ui.screens.screensAnularProtocolos
 import com.example.electricapp.viewModel.FormularioInstrumentosViewModel
 import com.example.electricapp.viewModel.FormularioLoginViewModel
 import com.example.electricapp.viewModel.TecnicoViewModel
@@ -101,7 +102,7 @@ fun AppNavegacion(){
                     navController.navigate(Rutas.CrearProtocolos.rutas)
                 },
                 onAnularProtocolos = {
-                    enDesarrollo()
+                    navController.navigate(Rutas.AnularProtocolos.rutas)
                 },
                 onPerfil = {
                     navController.navigate(Rutas.Perfil.rutas)
@@ -109,6 +110,13 @@ fun AppNavegacion(){
                 onEquipos = {
                     navController.navigate(Rutas.Equipos.rutas)
                 }
+            )
+        }
+
+        composable(Rutas.AnularProtocolos.rutas) {
+            screensAnularProtocolos(
+                idUsuario = uiState.idUsuario.toLong(),
+                onVolver = { navController.popBackStack() }
             )
         }
 

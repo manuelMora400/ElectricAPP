@@ -41,4 +41,12 @@ interface ProtocoloApi {
 
     @GET("api/aislacion/devanados")
     suspend fun listarDevanados(): List<String>
+
+
+    @GET("api/protocolos/estado/PENDIENTE")
+    suspend fun listarAnulables(): List<ProtocoloResponse>
+
+
+    @PUT("api/protocolos/{id}/anular")
+    suspend fun anularProtocolo(@Path("id") id: Long, @Body request: AnularProtocolosRequest): ProtocoloResponse
 }

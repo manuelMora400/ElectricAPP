@@ -1,6 +1,7 @@
 package com.example.electricapp.data
 
 import com.example.electricapp.data.remote.AislacionResponse
+import com.example.electricapp.data.remote.AnularProtocolosRequest
 import com.example.electricapp.data.remote.CambiarEstadoProtocoloRequest
 import com.example.electricapp.data.remote.CrearAislacionRequest
 import com.example.electricapp.data.remote.CrearProtocoloRequest
@@ -152,5 +153,21 @@ class ProtocoloRepository(
 
     suspend fun listarDevanados(): List<String> = llamar {
         api.listarDevanados()
+    }
+
+
+
+
+    suspend fun listarAnulables(): List<ProtocoloResponse> = llamar {
+        api.listarAnulables()
+    }
+
+    suspend fun anularProtocolo(
+        idProtocolo: Long,
+        motivo: String,
+        idUsuario: Long
+    ): ProtocoloResponse = llamar {
+        api.anularProtocolo(idProtocolo, AnularProtocolosRequest(motivoAnulacion = motivo.trim(),
+            idUsuario = idUsuario))
     }
 }
