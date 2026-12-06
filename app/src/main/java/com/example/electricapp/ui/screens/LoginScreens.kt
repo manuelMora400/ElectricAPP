@@ -66,7 +66,6 @@ fun ScreensLogin(
         onCorreoCambia = viewModel::onCorreoCambia,
         onPasswordCambia = viewModel::onPasswordCambia,
         onIniciar = { viewModel.onIniciar(onLogeado)},
-        onVisibilidad = viewModel::onVisibilidad,
         onLimpiar = viewModel::onLimpiarRecuperacion,
         onGenerarClave = viewModel::onEnviarClaveTemporal,
         onIdRecuperacioCambia = viewModel::onIdentificadiorClave,
@@ -79,7 +78,6 @@ fun LoginScreens(
     uiState : FormularioLoginState,
     onCorreoCambia : (String) -> Unit,
     onPasswordCambia : (String) -> Unit,
-    onVisibilidad : () -> Unit,
     onIniciar : () -> Unit,
     onIdRecuperacioCambia : (String) -> Unit,
     onGenerarClave : () -> Unit,
@@ -122,8 +120,6 @@ fun LoginScreens(
                     valor = uiState.passwordHash,
                     onContrasenaCambia = onPasswordCambia,
                     etiquetaContrasena = stringResource(R.string.campo_password),
-                    visible = uiState.passwordVisible,
-                    onVisibilidad ,
                     error = uiState.errorPassword
                 )
 
@@ -246,7 +242,6 @@ fun viewLoginScreens(){
           uiState = FormularioLoginState(),
             onCorreoCambia = {} ,
             onPasswordCambia = {},
-            onVisibilidad = {},
             onLimpiar = {},
             onGenerarClave = {},
             onIdRecuperacioCambia = {},

@@ -296,7 +296,7 @@
     <string name="equipos_vacio">Aún no hay equipos registrados</string>
     <string name="agregar_equipo">Agregar equipo</string>
     <string name="titulo_formulario_equipo">Registrar equipo</string>
-    <string name="ayuda_formulario_equipo">Complete los datos del equipo del cliente</string>
+    <string name="ayuda_formulario_equipo">Elija el cliente y luego complete los datos del equipo</string>
     <string name="seccion_datos_equipo">Datos del equipo</string>
     <string name="seccion_cliente_equipo">Cliente dueño</string>
     <string name="campo_tag_equipo">TAG</string>
@@ -309,6 +309,10 @@
     <string name="btn_registrar_equipo">Registrar equipo</string>
     <string name="equipo_registrado_exito">Equipo registrado</string>
     <string name="equipo_tipo_instalacion">%1$s · %2$s</string>
+    <string name="equipos_selecciona_cliente">Selecciona un cliente para ver sus equipos</string>
+    <string name="equipos_cliente_sin_equipos">Este cliente no tiene equipos registrados</string>
+    <string name="equipos_campo_cliente">Cliente</string>
+    <string name="equipos_placeholder_cliente">Selecciona un cliente</string>
 
 
 

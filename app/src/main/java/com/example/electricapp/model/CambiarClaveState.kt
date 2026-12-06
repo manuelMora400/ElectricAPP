@@ -13,8 +13,5 @@ data class CambiarClaveState(
 
     val cumpleLargoPassword : Boolean = false,
     val cumpleMayusculaPassword : Boolean = false,
-    val cumpleSimboloPassword : Boolean = false,
-
-    val passwordVisible : Boolean = false
-
+    val cumpleSimboloPassword : Boolean = false
 )

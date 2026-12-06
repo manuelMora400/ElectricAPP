@@ -49,7 +49,6 @@ fun CambiarClaveScreens(
         onClaveActual = viewModel::onClaveActual,
         onNuevaClave = viewModel::onNuevaClave,
         onConfirmarClave = viewModel::onConfirmarClave,
-        onVisibilidad = viewModel::onVisibilidad,
         onVolver = onVolver,
         onGuardarClave = {viewModel.onGuardarClaveNueva(idUsuario, onClaveGuardada)}
     )
@@ -62,7 +61,6 @@ fun CambiarClaveContenido(
     onClaveActual: (String) -> Unit,
     onNuevaClave: (String) -> Unit,
     onConfirmarClave: (String) -> Unit,
-    onVisibilidad: () -> Unit,
     onVolver: () -> Unit,
     onGuardarClave: () -> Unit
 ) {
@@ -102,8 +100,6 @@ fun CambiarClaveContenido(
                 valor = uiState.claveActual,
                 onContrasenaCambia = onClaveActual,
                 etiquetaContrasena = stringResource(R.string.perfil_clave_actual),
-                visible = uiState.passwordVisible,
-                onAlternarVisibilidad = onVisibilidad,
                 error = uiState.errorClaveActual
             )
 
@@ -111,8 +107,6 @@ fun CambiarClaveContenido(
                 valor = uiState.nuevaClave,
                 onContrasenaCambia = onNuevaClave,
                 etiquetaContrasena = stringResource(R.string.perfil_clave_nueva),
-                visible = uiState.passwordVisible,
-                onAlternarVisibilidad = onVisibilidad,
                 error = uiState.errorNuevaClave
             )
 
@@ -133,8 +127,6 @@ fun CambiarClaveContenido(
                 valor = uiState.confirmarClave,
                 onContrasenaCambia = onConfirmarClave,
                 etiquetaContrasena = stringResource(R.string.confirmar_password).trim(),
-                visible = uiState.passwordVisible,
-                onAlternarVisibilidad = onVisibilidad,
                 error = uiState.errorConfirmarClave
             )
 
