@@ -309,6 +309,10 @@
     <string name="btn_registrar_equipo">Registrar equipo</string>
     <string name="equipo_registrado_exito">Equipo registrado</string>
     <string name="equipo_tipo_instalacion">%1$s · %2$s</string>
+    <string name="equipos_selecciona_cliente">Selecciona un cliente para ver sus equipos</string>
+    <string name="equipos_cliente_sin_equipos">Este cliente no tiene equipos registrados</string>
+    <string name="equipos_campo_cliente">Cliente</string>
+    <string name="equipos_placeholder_cliente">Selecciona un cliente</string>
 
 
 
