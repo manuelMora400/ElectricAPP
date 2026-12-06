@@ -35,4 +35,6 @@ sealed class Rutas(val rutas: String){
     }
 
     data object AnularProtocolos : Rutas("anular")
+
+    data object MisProtocolos : Rutas("mis_protocolos")
 }
