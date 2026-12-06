@@ -329,4 +329,20 @@
     <string name="anular_boton_cancelar">Cancelar</string>
 
 
+    <string name="mis_titulo">Mis protocolos</string>
+    <string name="mis_ayuda">Protocolos que has registrado en terreno</string>
+    <string name="mis_filtro_todos">Todos</string>
+    <string name="mis_filtro_pendientes">Pendientes</string>
+    <string name="mis_filtro_formalizados">Formalizados</string>
+    <string name="mis_filtro_anulados">Anulados</string>
+    <string name="mis_vacio">Aún no tienes protocolos</string>
+    <string name="mis_vacio_filtro">No hay protocolos con este estado</string>
+    <string name="mis_reintentar">Reintentar</string>
+    <string name="mis_protocolo_numero">Protocolo N° %1$d</string>
+    <string name="mis_estado_pendiente">Pendiente</string>
+    <string name="mis_estado_formalizado">Formalizado</string>
+    <string name="mis_estado_anulado">Anulado</string>
+    <string name="mis_motivo_anulacion">Motivo: %1$s</string>
+
+
 </resources>
