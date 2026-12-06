@@ -32,6 +32,13 @@ class EquiposViewModel(application: Application) : AndroidViewModel(application)
     private val _cargando = MutableStateFlow(false)
     val cargando: StateFlow<Boolean> = _cargando.asStateFlow()
 
+    private val _clienteFiltro = MutableStateFlow("")
+    val clienteFiltro: StateFlow<String> = _clienteFiltro.asStateFlow()
+
+
+    private val _clienteSeleccion = MutableStateFlow<FormularioRegistros?>(null)
+    val clienteSeleccion : StateFlow<FormularioRegistros?> = _clienteSeleccion.asStateFlow()
+
     init {
         cargarDatos()
     }
@@ -46,19 +53,29 @@ class EquiposViewModel(application: Application) : AndroidViewModel(application)
                 .filter { it.rol.equals(Rol.CLIENTE.name, ignoreCase = true) && it.activo }
                 .map { FormularioRegistros(id = it.id, nombre = it.nombre, rol = Rol.CLIENTE) }
             _clientes.value = clientesRemotos
-
-            val equiposRemotos = repositorio.listarEquipos()
-            _equipos.value = equiposRemotos.map { equipo ->
-                FormularioEquipos(
-                    id = equipo.id,
-                    tag = equipo.tag,
-                    tipo = equipo.tipo,
-                    instalacion = equipo.instalacion,
-                    idCliente = equipo.idCliente,
-                    cliente = clientesRemotos.find { it.id == equipo.idCliente }?.nombre ?: "Cliente no encontrado"
-                )
-            }
             _uiState.update { it.copy(errorGeneral = null) }
+        }
+    }
+
+    private fun cargarEquiposCliente(cliente : FormularioRegistros){
+
+        ejecutar(
+            onError = { mensaje -> _uiState.update { it.copy(errorGeneral = mensaje) }}
+        ){
+            val equiposRemotos = repositorio.listarEquipos(cliente.id)
+
+            if(_clienteSeleccion.value?.id == cliente.id){
+                _equipos.value = equiposRemotos.map { equipo ->
+                    FormularioEquipos(
+                        id = equipo.id,
+                        tag = equipo.tag,
+                        tipo = equipo.tipo,
+                        instalacion = equipo.instalacion,
+                        idCliente = equipo.idCliente,
+                        cliente = cliente.nombre
+                    )
+                }
+            }
         }
     }
 
@@ -74,6 +91,14 @@ class EquiposViewModel(application: Application) : AndroidViewModel(application)
             }
         }
     }
+
+
+    fun onClienteSeleccion(cliente: FormularioRegistros){
+        _clienteSeleccion.value = cliente
+        _equipos.value = emptyList()
+        cargarEquiposCliente(cliente)
+    }
+
 
     fun onTagCambia(valor: String) {
         _uiState.update { it.copy(tag = valor, errorTag = null, errorGeneral = null, registradoExito = false) }
