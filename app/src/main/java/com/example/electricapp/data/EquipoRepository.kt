@@ -12,8 +12,8 @@ class EquipoRepository(
     private val equipoApi: EquipoApi = RetrofitClient.equipoApi
 ) {
 
-    suspend fun listarEquipos(): List<EquipoResponse> = llamar {
-        equipoApi.listarEquipos()
+    suspend fun listarEquipos(clienteId : Long? = null): List<EquipoResponse> = llamar {
+        equipoApi.listarEquipos(clienteId)
     }
 
     suspend fun registrarEquipo(datos: CrearEquipoRequest): EquipoResponse = llamar {
