@@ -1,5 +1,6 @@
 package com.example.electricapp.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,16 +29,23 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.electricapp.R
+import com.example.electricapp.data.ConvertidorImagen
 import com.example.electricapp.model.DetallesState
 import com.example.electricapp.ui.components.Bienvenida
 import com.example.electricapp.ui.components.BotonDescargar
@@ -168,6 +176,7 @@ fun DetallesContentScreen(
     val lectura10 = uiState.medicion10Min.toDoubleOrNull() ?: 0.0
     val indicePolarizacion = if (lectura1 > 0.0) lectura10 / lectura1 else 0.0
     val context = LocalContext.current
+    val foto = uiState.foto
 
     val textoIngeniero: String = if (!uiState.nombreIngeniero.isNullOrBlank()) {
         uiState.nombreIngeniero
@@ -319,6 +328,32 @@ fun DetallesContentScreen(
                     }
                 }
             }
+            if (foto != null) {
+                item {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = Dimens.espacioPantalla, vertical = Dimens.espacioMed),
+                        colors = EstilosTarjetas.coloresSecundario(),
+                        border = EstilosTarjetas.bordeado(),
+                        elevation = EstilosTarjetas.elevacion()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(Dimens.espacioMed),
+                            verticalArrangement = Arrangement.spacedBy(Dimens.espacioMed)
+                        ) {
+                            Bienvenida(
+                                texto = stringResource(R.string.foto_evidencia_terreno),
+                                descripcion = stringResource(R.string.foto_evidencia_detalle)
+                            )
+                            FotoEvidencia(bytes = foto)
+                        }
+                    }
+                }
+            }
+
             item {
                 BotonVerUbicacion(
                     latitud = uiState.latitud,
@@ -340,6 +375,23 @@ fun DetallesContentScreen(
         }
     }
 
+}
+
+
+@Composable
+private fun FotoEvidencia(bytes: ByteArray) {
+    val imagen = remember(bytes) { ConvertidorImagen.aBitmap(bytes)?.asImageBitmap() }
+    if (imagen != null) {
+        Image(
+            bitmap = imagen,
+            contentDescription = stringResource(R.string.foto_tomada),
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(220.dp)
+                .clip(EstilosTarjetas.forma)
+        )
+    }
 }
 
 @Composable
