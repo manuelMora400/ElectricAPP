@@ -156,6 +156,7 @@
     <string name="Consulta_Aprobado">Aprobado</string>
     <string name="Consulta_Observacion">En observación</string>
     <string name="Consulta_Rechazado">Rechazado</string>
+    <string name="Consulta_anulado">Anulado</string>
     <string name="Consulta_Remplazado">Actualizado</string>
     <string name="titulo_cliente">Bienvenido, Usuario</string>
     <string name="campo_estado">Seleccione estado</string>
@@ -276,6 +277,7 @@
     <string name="nuevo_protocolo"> Nuevo protocolo </string>
     <string name="foto_evidencia_terreno"> Evidencia en terreno </string>
     <string name="capturar_foto"> Capture una foto del equipo probado </string>
+    <string name="foto_evidencia_detalle"> Foto guardada en el servidor al registrar la prueba </string>
 
     <!-- Editar datos y cambiar contraseña -->
     <string name="perfil_campo_bloqueado">Solo el jefe técnico puede cambiarlo</string>
@@ -314,6 +316,34 @@
     <string name="equipos_campo_cliente">Cliente</string>
     <string name="equipos_placeholder_cliente">Selecciona un cliente</string>
 
+    <string name="anular_titulo">Anular protocolos</string>
+    <string name="anular_ayuda">Solo se pueden anular protocolos pendientes deformalizacion</string>
+    <string name="anular_vacio">No hay protocolos por anular</string>
+    <string name="anular_exito">Protocolo anulado</string>
+    <string name="anular_protocolo_numero">Protocolo N° %1$d</string>
+    <string name="anular_estado_pendiente">Pendiente</string>
+    <string name="anular_dialogo_titulo">Anular protocolo N° %1$d</string>
+    <string name="anular_dialogo_aviso">Quedara anulado y el cliente no lo vera. Esta accion no se puede deshacer.</string>
+    <string name="anular_campo_motivo">Motivo (obligatorio)</string>
+    <string name="anular_placeholder_motivo">Ej: error en la medicion</string>
+    <string name="anular_boton_anular">Anular</string>
+    <string name="anular_boton_cancelar">Cancelar</string>
+
+
+    <string name="mis_titulo">Mis protocolos</string>
+    <string name="mis_ayuda">Protocolos que has registrado en terreno</string>
+    <string name="mis_filtro_todos">Todos</string>
+    <string name="mis_filtro_pendientes">Pendientes</string>
+    <string name="mis_filtro_formalizados">Formalizados</string>
+    <string name="mis_filtro_anulados">Anulados</string>
+    <string name="mis_vacio">Aún no tienes protocolos</string>
+    <string name="mis_vacio_filtro">No hay protocolos con este estado</string>
+    <string name="mis_reintentar">Reintentar</string>
+    <string name="mis_protocolo_numero">Protocolo N° %1$d</string>
+    <string name="mis_estado_pendiente">Pendiente</string>
+    <string name="mis_estado_formalizado">Formalizado</string>
+    <string name="mis_estado_anulado">Anulado</string>
+    <string name="mis_motivo_anulacion">Motivo: %1$s</string>
 
 
 </resources>

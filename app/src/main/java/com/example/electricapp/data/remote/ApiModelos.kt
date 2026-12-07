@@ -90,6 +90,11 @@ data class RenovarCalibracionRequest(
     val fechaVencimiento: String
 )
 
+
+data class AnularProtocolosRequest(
+    val motivoAnulacion : String,
+    val idUsuario : Long
+)
 data class ProtocoloResponse(
     val idProtocolo: Long,
     val fechaPrueba: String?,
@@ -98,7 +103,12 @@ data class ProtocoloResponse(
     val latitud: Double?,
     val longitud: Double?,
     val estadoProtocolo: String?,
-    val resultadoPrueba: String?
+    val resultadoPrueba: String?,
+
+
+    val motivoAnulacion : String? = null,
+    val fechaAnulacion : String? = null,
+    val fotoUrl : String? = null
 )
 
 data class AislacionResponse(

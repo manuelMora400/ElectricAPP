@@ -18,10 +18,11 @@ fun etiqueta(
     state: Estado
 ){
     val colorBlock =
-        when(state){
-            Estado.APROBADO -> Color.Green
-            Estado.OBSERVACION -> Color.Gray
-            Estado.RECHAZADO -> Color.Red
+        when (state) {
+            Estado.APROBADO -> MaterialTheme.colorScheme.primaryContainer
+            Estado.OBSERVACION -> MaterialTheme.colorScheme.secondaryContainer
+            Estado.RECHAZADO -> MaterialTheme.colorScheme.errorContainer
+            Estado.ANULADO -> MaterialTheme.colorScheme.surfaceVariant
         }
     Surface(
         shape = EstilosTarjetas.forma,

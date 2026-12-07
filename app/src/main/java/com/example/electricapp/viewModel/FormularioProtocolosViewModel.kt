@@ -1,7 +1,9 @@
 package com.example.electricapp.viewModel
 
+import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.electricapp.data.ConvertidorImagen
 import com.example.electricapp.data.EquipoRepository
 import com.example.electricapp.data.InstrumentoRepository
 import com.example.electricapp.data.ProtocoloRepository
@@ -10,6 +12,7 @@ import com.example.electricapp.data.remote.CrearProtocoloRequest
 import com.example.electricapp.data.remote.InstrumentoResponse
 import com.example.electricapp.model.FormularioProtocolosState
 import com.example.electricapp.model.ResultadoPrueba
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -101,6 +104,11 @@ class FormularioProtocolosViewModel() : ViewModel() {
 
     fun onInstrumentoCambia(valor : String){
         _uiState.update { it.copy(instrumento = valor, errorInstrumento = errorCalibracion(valor), mensajeExito = false) }
+    }
+
+
+    fun onFotoCambia(foto : Bitmap){
+        _uiState.update { it.copy(fotoEvidencia = foto, mensajeExito = false) }
     }
 
     fun onTecnicoSesion(id : Long, nombre : String){
@@ -325,7 +333,20 @@ class FormularioProtocolosViewModel() : ViewModel() {
                 )
             )
 
-            _uiState.value = estadoInicial().copy(mensajeExito = true)
+
+            var errorFoto : String? = null
+            val foto = estado.fotoEvidencia
+            if(foto != null){
+                try {
+                    repositorio.subirFoto(protocolo.idProtocolo, ConvertidorImagen.aJpeg(foto))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    errorFoto = "El protocolo se guardo, pero no se pudo subir la foto: ${e.message}"
+                }
+            }
+
+            _uiState.value = estadoInicial().copy(mensajeExito = true, errorGeneral = errorFoto)
             onExito()
 
             delay(7000)

@@ -20,6 +20,7 @@ data class DetallesState(
     val latitud: Double? = null,
     val longitud: Double? = null,
 
+    val foto: ByteArray? = null,
     val idProtocolo: Long = 0,
     val cargando: Boolean = false,
     val error: String? = null

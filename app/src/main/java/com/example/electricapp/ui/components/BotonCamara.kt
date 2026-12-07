@@ -14,10 +14,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,17 +33,18 @@ import com.example.electricapp.ui.theme.ElectricAppTheme
 @Composable
 fun BotonCamara(
     texto : String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    foto : Bitmap? = null,
+    onFotoTomada : (Bitmap) -> Unit = {}
 ){
     val contexto = LocalContext.current
 
-    var foto by remember { mutableStateOf<Bitmap?>(null) }
 
     val camaraLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.TakePicturePreview()
     ) { imagen ->
         if(imagen != null){
-            foto = imagen
+            onFotoTomada(imagen)
         }
     }
 
