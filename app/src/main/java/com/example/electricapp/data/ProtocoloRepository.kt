@@ -11,9 +11,15 @@ import com.example.electricapp.data.remote.RetrofitClient
 import com.example.electricapp.model.DetallesState
 import com.example.electricapp.model.Estado
 import com.example.electricapp.model.HistorialState
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import retrofit2.HttpException
 import java.io.IOException
@@ -55,7 +61,9 @@ class ProtocoloRepository(
             throw Exception("El protocolo $idProtocolo no tiene pruebas de aislación registradas")
         }
 
-        val todos = aislaciones.map { aDetalle(it, protocolo) }
+        val foto = if (protocolo.fotoUrl != null) obtenerFoto(idProtocolo) else null
+
+        val todos = aislaciones.map { aDetalle(it, protocolo, foto) }
         todos.first().copy(listaDetalles = todos)
     }
 
@@ -72,7 +80,7 @@ class ProtocoloRepository(
         formalizado = esFormalizado(p.estadoProtocolo)
     )
 
-    private fun aDetalle(a: AislacionResponse, p: ProtocoloResponse): DetallesState {
+    private fun aDetalle(a: AislacionResponse, p: ProtocoloResponse, foto: ByteArray?): DetallesState {
         val formalizado = esFormalizado(p.estadoProtocolo)
         return DetallesState(
             idProtocolo = p.idProtocolo,
@@ -92,7 +100,8 @@ class ProtocoloRepository(
             nombreIngeniero = if (formalizado) "No disponible" else null,
             fechaPrueba = formatearFecha(p.fechaPrueba),
             latitud = p.latitud,
-            longitud = p.longitud
+            longitud = p.longitud,
+            foto = foto
         )
     }
 
@@ -157,6 +166,19 @@ class ProtocoloRepository(
 
 
 
+    suspend fun subirFoto(idProtocolo: Long, foto: ByteArray): ProtocoloResponse = llamar {
+        val cuerpo = foto.toRequestBody("image/jpeg".toMediaType())
+        val parte = MultipartBody.Part.createFormData("archivo", "evidencia.jpg", cuerpo)
+        api.subirFoto(idProtocolo, parte)
+    }
+
+    suspend fun obtenerFoto(idProtocolo: Long): ByteArray? = try {
+        withContext(Dispatchers.IO) { api.obtenerFoto(idProtocolo).bytes() }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    }
 
     suspend fun listarAnulables(): List<ProtocoloResponse> = llamar {
         api.listarAnulables()

@@ -106,8 +106,9 @@ data class ProtocoloResponse(
     val resultadoPrueba: String?,
 
 
-    val motivoAnulacion : String?,
-    val fechaAnulacion : String?
+    val motivoAnulacion : String? = null,
+    val fechaAnulacion : String? = null,
+    val fotoUrl : String? = null
 )
 
 data class AislacionResponse(
