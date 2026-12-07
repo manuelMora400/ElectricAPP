@@ -33,4 +33,8 @@ sealed class Rutas(val rutas: String){
     data object DetalleProtocolo: Rutas("detalles_protocolo/{idProtocolo}") {
         fun crear(idProtocolo: Long) = "detalles_protocolo/$idProtocolo"
     }
+
+    data object AnularProtocolos : Rutas("anular")
+
+    data object MisProtocolos : Rutas("mis_protocolos")
 }

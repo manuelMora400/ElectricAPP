@@ -35,6 +35,8 @@ import com.example.electricapp.ui.screens.screensFormularioInstrumento
 import com.example.electricapp.ui.screens.screensRegistrosInstrumentos
 import com.example.electricapp.ui.screens.PorRevisarScreens
 import com.example.electricapp.ui.screens.RevisarProtocoloScreens
+import com.example.electricapp.ui.screens.screensAnularProtocolos
+import com.example.electricapp.ui.screens.screensMisProtocolos
 import com.example.electricapp.viewModel.FormularioInstrumentosViewModel
 import com.example.electricapp.viewModel.FormularioLoginViewModel
 import com.example.electricapp.viewModel.TecnicoViewModel
@@ -101,7 +103,7 @@ fun AppNavegacion(){
                     navController.navigate(Rutas.CrearProtocolos.rutas)
                 },
                 onAnularProtocolos = {
-                    enDesarrollo()
+                    navController.navigate(Rutas.AnularProtocolos.rutas)
                 },
                 onPerfil = {
                     navController.navigate(Rutas.Perfil.rutas)
@@ -109,6 +111,13 @@ fun AppNavegacion(){
                 onEquipos = {
                     navController.navigate(Rutas.Equipos.rutas)
                 }
+            )
+        }
+
+        composable(Rutas.AnularProtocolos.rutas) {
+            screensAnularProtocolos(
+                idUsuario = uiState.idUsuario.toLong(),
+                onVolver = { navController.popBackStack() }
             )
         }
 
@@ -249,7 +258,7 @@ fun AppNavegacion(){
                     cerrarSesion(Rutas.TecnicoTerreno.rutas)
                 },
                 onMisProtocolos = {
-                    enDesarrollo()
+                    navController.navigate(Rutas.MisProtocolos.rutas)
                 },
                 onPerfil = {
                     navController.navigate(Rutas.Perfil.rutas)
@@ -262,6 +271,15 @@ fun AppNavegacion(){
                 }
             )
     }
+        composable(Rutas.MisProtocolos.rutas) {
+            screensMisProtocolos(
+                idTecnico = uiState.idUsuario,
+                onProtocoloClick = { id ->
+                    navController.navigate(Rutas.DetalleProtocolo.crear(id))
+                },
+                onVolver = { navController.popBackStack() }
+            )
+        }
 
         composable(Rutas.VistaIngeniero.rutas) {
             VistaIngenieroScreens(

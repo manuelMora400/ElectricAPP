@@ -43,7 +43,6 @@ fun screensCrearContrasena(
         onNuevaClave = viewModel::onNuevaClave,
         onConfirmarClave = viewModel::onConfirmarClave,
         onGuardarClave = {viewModel.onGuardarClaveNueva(onClaveGuardada)} ,
-        onVisibilidad = viewModel::onVisibilidad
     )
 }
 
@@ -55,7 +54,6 @@ fun CrearContrasenaScreens(
     onNuevaClave :  (String) -> Unit,
     onConfirmarClave : (String) -> Unit,
     onGuardarClave : () -> Unit,
-    onVisibilidad : () -> Unit
 
 ) {
     Scaffold(
@@ -87,8 +85,6 @@ fun CrearContrasenaScreens(
                 valor = uistate.nuevaClave,
                 onContrasenaCambia = onNuevaClave,
                 etiquetaContrasena = stringResource(R.string.campo_password),
-                visible = uistate.passwordVisible,
-                onAlternarVisibilidad = onVisibilidad,
                 error = uistate.errorNuevaClave
             )
 
@@ -109,8 +105,6 @@ fun CrearContrasenaScreens(
                 valor = uistate.confirmarClave,
                 onContrasenaCambia = onConfirmarClave,
                 etiquetaContrasena = stringResource(R.string.confirmar_password),
-                visible = uistate.passwordVisible,
-                onAlternarVisibilidad = onVisibilidad,
                 error = uistate.errorConfirmarClave
             )
 
@@ -157,7 +151,6 @@ fun crearContrasenaView(){
             onNuevaClave = {},
             onGuardarClave = {},
             onConfirmarClave = {},
-            onVisibilidad = {}
         )
     }
 }

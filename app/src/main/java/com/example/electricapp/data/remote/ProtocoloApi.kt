@@ -1,9 +1,13 @@
 package com.example.electricapp.data.remote
 
+import okhttp3.MultipartBody
+import okhttp3.ResponseBody
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -41,4 +45,19 @@ interface ProtocoloApi {
 
     @GET("api/aislacion/devanados")
     suspend fun listarDevanados(): List<String>
+
+
+    @GET("api/protocolos/estado/PENDIENTE")
+    suspend fun listarAnulables(): List<ProtocoloResponse>
+
+
+    @PUT("api/protocolos/{id}/anular")
+    suspend fun anularProtocolo(@Path("id") id: Long, @Body request: AnularProtocolosRequest): ProtocoloResponse
+
+    @Multipart
+    @POST("api/protocolos/{id}/foto")
+    suspend fun subirFoto(@Path("id") id: Long, @Part archivo: MultipartBody.Part): ProtocoloResponse
+
+    @GET("api/protocolos/{id}/foto")
+    suspend fun obtenerFoto(@Path("id") id: Long): ResponseBody
 }

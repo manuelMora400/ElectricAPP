@@ -1,5 +1,6 @@
 package com.example.electricapp.ui.screens
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -90,6 +91,7 @@ fun screensCrearProtocolos(
         onLecturaUnMinutoCambia = viewModel::onLecturaUnMinutoCambia,
         onLecturaDiezMinutosCambia = viewModel::onLecturaDiezMinutosCambia,
         onInstrumentoCambia = viewModel::onInstrumentoCambia,
+        onFotoCambia = viewModel::onFotoCambia,
         onLimpiar = viewModel::onLimpiar,
         onRegistrar = { viewModel.onRegistrar(onExito = onRegistrado) }
     )
@@ -111,6 +113,7 @@ fun CrearProtocolosScreens(
     onLecturaUnMinutoCambia: (String) -> Unit,
     onLecturaDiezMinutosCambia: (String) -> Unit,
     onInstrumentoCambia: (String) -> Unit,
+    onFotoCambia: (Bitmap) -> Unit = {},
     onLimpiar: () -> Unit,
     onRegistrar: () -> Unit
 ) {
@@ -315,7 +318,9 @@ fun CrearProtocolosScreens(
                         )
 
                         BotonCamara(
-                            texto = if (uiState.fotoEvidencia == null) "Tomar foto" else "Cambiar foto"
+                            texto = if (uiState.fotoEvidencia == null) "Tomar foto" else "Cambiar foto",
+                            foto = uiState.fotoEvidencia,
+                            onFotoTomada = onFotoCambia
                         )
                     }
                 }
